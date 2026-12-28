@@ -188,7 +188,7 @@ const SCREENS = [
       if (!list.length) {
         panel(60, 130 + E / 2, 520, 220);
         const st = alertState();
-        const m = st === 'ok' ? ['NO ACTIVE ALERTS', `NOTHING IN EFFECT FOR ${place()}. CHECKED AT ${fTime(alerts.at)}`] : st === 'error' ? ['ALERT FEED IS DOWN', 'UNABLE TO CHECK FOR ALERTS. STILL TRYING. SEE WEATHER.GOV'] : ['CHECKING...', ''];
+        const m = st === 'ok' ? ['NO ACTIVE ALERTS', `NOTHING IN EFFECT FOR ${place()}. ${alerts.backup ? 'BACKUP FEED AS OF' : 'CHECKED AT'} ${fTime(alerts.at)}`] : st === 'error' ? ['ALERT FEED IS DOWN', 'UNABLE TO CHECK FOR ALERTS. STILL TRYING. SEE WEATHER.GOV'] : ['CHECKING...', ''];
         T(m[0], 320, 160 + E / 2, LT, st === 'ok' ? COL.green : COL.yellow, .5);
         wrap(m[1], 36).forEach((l, i) => T(l, 320, 230 + E / 2 + i * 30, M, COL.white, .5));
         return;
