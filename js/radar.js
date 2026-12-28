@@ -161,6 +161,7 @@ function warningLayer(v) {
   return v.warn = { key, img, kinds };
 }
 
+PTYPE.rest = 45e3;                     // long enough for the three radar screens, which follow each other, to share one set of files
 const radars = {};                     // key -> { state, box, base, frames, ice, at }
 function radarView(kind) {
   const reg = kind === 'national' ? 'conus' : radarRegion(loc);
